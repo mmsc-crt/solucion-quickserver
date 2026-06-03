@@ -1,0 +1,218 @@
+{
+  "version": "1.0.0",
+  "routes": [
+    {
+      "id": "92a1d0f6-dbab-439c-9ea2-509720b526b9",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/users",
+        "method": "GET",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "EXACT",
+          "content": ""
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "type": "JSON",
+          "content": "[\"Pedro\",\"Pablo\",\"Penelope\"]",
+          "path": ""
+        }
+      }
+    },
+    {
+      "id": "2a89ed8c-c572-40ba-a789-3a691618094b",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/login",
+        "method": "POST",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "JSON",
+          "content": "{\n  \"nombre\": \":nombre\",\n  \"email\": \"!.*@.*\\\\..*\",\n  \"pass\": \"<string>\"\n}"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {
+          "Content-Type": "application/json",
+          "Set-Cookie": "token=abc123"
+        },
+        "body": {
+          "type": "JSON",
+          "content": "{\n  \"nombre\": \"${nombre}\"\n}",
+          "path": ""
+        }
+      }
+    },
+    {
+      "id": "4d169616-24da-4c28-bca8-d5822363320b",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/productos",
+        "method": "GET",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "EXACT",
+          "content": ""
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {},
+        "body": {
+          "type": "JSON",
+          "content": "[\n  {\"id\": 1, \"nombre\": \"Escoba\", \"precio\": 18000},\n  {\"id\": 2, \"nombre\": \"Pala\", \"precio\": 32000}\n]",
+          "path": ""
+        }
+      }
+    },
+    {
+      "id": "e9e20f92-ebef-4a60-a8c2-fe73b2b64b86",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/productos/:id",
+        "method": "PATCH",
+        "header": {
+          "Content-Type": "application/json"
+        },
+        "params": {},
+        "body": {
+          "type": "JSON",
+          "content": "{\n  \"id\": \":id\"\n}"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {},
+        "body": {
+          "type": "STRING",
+          "content": "Modificación exitosa",
+          "path": ""
+        }
+      }
+    },
+    {
+      "id": "40a21b60-4e56-4a13-9020-562a18f6b611",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/perfil/imagen",
+        "method": "GET",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "EXACT",
+          "content": ""
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {},
+        "body": {
+          "type": "FILE",
+          "content": "",
+          "path": "Captura de pantalla_20260603_025149.png"
+        }
+      }
+    },
+    {
+      "id": "35140a89-5438-4bec-beb5-561e4714ab74",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/",
+        "method": "GET",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "EXACT",
+          "content": ""
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {},
+        "body": {
+          "type": "HTML",
+          "content": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>App del Desarrollador (Full API)</title>\n    <style>\n        body { font-family: system-ui, sans-serif; background-color: #1a1a1a; color: #f0f0f0; margin: 40px; }\n        .card { background-color: #2d2d2d; border: 1px solid #444; padding: 20px; margin-bottom: 20px; border-radius: 8px; }\n        input, button { padding: 8px; margin: 5px 0; border-radius: 4px; border: 1px solid #555; background: #333; color: white; }\n        button { background-color: #4CAF50; cursor: pointer; font-weight: bold; border: none;}\n        button:hover { background-color: #45a049; }\n        .btn-danger { background-color: #f44336; }\n        .btn-danger:hover { background-color: #d32f2f; }\n        .btn-warning { background-color: #ff9800; color: #000; }\n        .btn-warning:hover { background-color: #e68a00; }\n    </style>\n</head>\n<body>\n    <h1>Frontend de Prueba - QuickServer (Full CRUD)</h1>\n\n    <div class=\"card\">\n        <h2>1. Foto de Perfil (GET /perfil/imagen)</h2>\n        <img src=\"/perfil/imagen\" alt=\"Perfil\" style=\"max-width: 150px; border-radius: 50%; border: 2px solid #4CAF50;\">\n    </div>\n\n    <div class=\"card\">\n        <h2>2. Iniciar Sesión (POST /login)</h2>\n        <form id=\"loginForm\">\n            <input type=\"text\" id=\"nombre\" placeholder=\"Nombre\" required><br>\n            <input type=\"text\" id=\"email\" placeholder=\"Email\" required><br>\n            <input type=\"password\" id=\"pass\" placeholder=\"Contraseña\" required><br>\n            <button type=\"submit\">Enviar POST a /login</button>\n        </form>\n        <p id=\"loginResult\" style=\"color: #4CAF50; font-weight: bold;\"></p>\n    </div>\n\n    <div class=\"card\">\n        <h2>3. Lista de Productos (GET /productos)</h2>\n        <button onclick=\"cargarProductos()\">Enviar GET a /productos</button>\n        <ul id=\"listaProductos\"></ul>\n    </div>\n\n    <div class=\"card\">\n        <h2>4. Reemplazar Producto (PUT /productos/:id)</h2>\n        <form id=\"putForm\">\n            <input type=\"number\" id=\"putId\" placeholder=\"ID (ej: 2)\" required><br>\n            <input type=\"text\" id=\"putNombre\" placeholder=\"Nuevo Nombre\" required><br>\n            <input type=\"number\" id=\"putPrecio\" placeholder=\"Nuevo Precio\" required><br>\n            <button type=\"submit\" class=\"btn-warning\">Enviar PUT</button>\n        </form>\n        <p id=\"putResult\" style=\"color: #ff9800; font-weight: bold;\"></p>\n    </div>\n\n    <div class=\"card\">\n        <h2>5. Borrar Producto (DELETE /productos/:id)</h2>\n        <form id=\"deleteForm\">\n            <input type=\"number\" id=\"deleteId\" placeholder=\"ID a borrar (ej: 2)\" required><br>\n            <button type=\"submit\" class=\"btn-danger\">Enviar DELETE</button>\n        </form>\n        <p id=\"deleteResult\" style=\"color: #f44336; font-weight: bold;\"></p>\n    </div>\n\n    <script>\n        // --- 2. POST /login ---\n        document.getElementById('loginForm').addEventListener('submit', async (e) => {\n            e.preventDefault();\n            const nombre = document.getElementById('nombre').value;\n            const email = document.getElementById('email').value;\n            const pass = document.getElementById('pass').value;\n\n            try {\n                const res = await fetch('/login', {\n                    method: 'POST',\n                    headers: { 'Content-Type': 'application/json' },\n                    body: JSON.stringify({ nombre, email, pass })\n                });\n                \n                if (res.ok) {\n                    const data = await res.json();\n                    document.getElementById('loginResult').innerText = \"✅ ¡Bienvenido desde el backend, \" + data.nombre + \"!\";\n                } else {\n                    document.getElementById('loginResult').innerText = \"❌ Error: El servidor rechazó los datos.\";\n                }\n            } catch (err) { console.error(err); }\n        });\n\n        // --- 3. GET /productos ---\n        async function cargarProductos() {\n            try {\n                const res = await fetch('/productos');\n                if (res.ok) {\n                    const productos = await res.json();\n                    const lista = document.getElementById('listaProductos');\n                    lista.innerHTML = '';\n                    productos.forEach(p => {\n                        const li = document.createElement('li');\n                        li.innerText = `ID ${p.id}: ${p.nombre} - $${p.precio}`;\n                        lista.appendChild(li);\n                    });\n                }\n            } catch (err) { alert(\"Error al buscar productos.\"); }\n        }\n\n        // --- 4. PUT /productos/:id ---\n        document.getElementById('putForm').addEventListener('submit', async (e) => {\n            e.preventDefault();\n            const id = document.getElementById('putId').value;\n            const nombre = document.getElementById('putNombre').value;\n            const precio = parseInt(document.getElementById('putPrecio').value);\n\n            try {\n                const res = await fetch(`/productos/${id}`, {\n                    method: 'PUT',\n                    headers: { 'Content-Type': 'application/json' },\n                    // Mandamos el ID también en el body porque lo configuramos en las reglas\n                    body: JSON.stringify({ id: id, nombre: nombre, precio: precio }) \n                });\n                \n                if (res.ok) {\n                    const data = await res.json();\n                    document.getElementById('putResult').innerText = \"✅ \" + data.mensaje;\n                } else {\n                    document.getElementById('putResult').innerText = \"❌ Error en el PUT (revisá que el ID coincida o los tipos de datos).\";\n                }\n            } catch (err) { console.error(err); }\n        });\n\n        // --- 5. DELETE /productos/:id ---\n        document.getElementById('deleteForm').addEventListener('submit', async (e) => {\n            e.preventDefault();\n            const id = document.getElementById('deleteId').value;\n\n            try {\n                const res = await fetch(`/productos/${id}`, {\n                    method: 'DELETE'\n                });\n                \n                if (res.ok) {\n                    const data = await res.json();\n                    document.getElementById('deleteResult').innerText = \"✅ \" + data.mensaje;\n                } else {\n                    document.getElementById('deleteResult').innerText = \"❌ Error al borrar (revisá el endpoint).\";\n                }\n            } catch (err) { console.error(err); }\n        });\n    </script>\n</body>\n</html>\n\n",
+          "path": ""
+        }
+      }
+    },
+    {
+      "id": "25297112-d905-4718-b08d-d4476ad26f61",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/productos/:id",
+        "method": "PUT",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "JSON",
+          "content": "{\n  \"id\": \"<any>\",\n  \"nombre\": \"<string>\",\n  \"precio\": \"<number>\"\n}"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {},
+        "body": {
+          "type": "JSON",
+          "content": "{\n  \"mensaje\": \"El producto ${id} fue reemplazado exitosamente por ${nombre}\"\n}",
+          "path": ""
+        }
+      }
+    },
+    {
+      "id": "16661ee0-3475-423d-8811-cf4af6046c19",
+      "name": "",
+      "tag": "",
+      "request": {
+        "path": "/productos/:id",
+        "method": "DELETE",
+        "header": {},
+        "params": {},
+        "body": {
+          "type": "EXACT",
+          "content": ""
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "header": {},
+        "body": {
+          "type": "JSON",
+          "content": "{\n  \"mensaje\": \"Producto eliminado exitosamente del sistema\",\n  \"status\": \"borrado\"\n}",
+          "path": ""
+        }
+      }
+    }
+  ],
+  "defaultResponse": {
+    "statusCode": 404,
+    "header": null,
+    "body": {
+      "type": "STRING",
+      "content": "<h1>Hola Mundo!</h1>",
+      "path": ""
+    }
+  },
+  "fileServer": {
+    "enabled": false,
+    "url": "/public/"
+  },
+  "timestamp": 1780468423612
+}
